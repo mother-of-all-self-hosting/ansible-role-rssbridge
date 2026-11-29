@@ -58,7 +58,7 @@
           community.docker.docker_network:
             name: "{{ rssbridge_container_network }}"
             state: absent
-          register: rssbridge_network_deletion_result
+          register: rssbridge_network_deletion_result_ansible_module
 
         - name: Ensure RSS-Bridge container network does not exist via ansible.builtin.command
           when: devture_systemd_docker_base_container_network_creation_method == 'command'
@@ -66,9 +66,9 @@
             cmd: >-
               {{ devture_systemd_docker_base_host_command_docker }} network rm
               {{ rssbridge_container_network }}
-          register: rssbridge_network_deletion_result
-          changed_when: rssbridge_container_network in rssbridge_network_deletion_result.stdout
-          failed_when: rssbridge_network_deletion_result.rc != 0 and 'not found' not in rssbridge_network_deletion_result.stderr
+          register: rssbridge_network_deletion_result_command
+          changed_when: rssbridge_container_network in rssbridge_network_deletion_result_command.stdout
+          failed_when: rssbridge_network_deletion_result_command.rc != 0 and 'not found' not in rssbridge_network_deletion_result_command.stderr
 
 - name: Check existence of RSS-Bridge local data path
   ansible.builtin.stat:
