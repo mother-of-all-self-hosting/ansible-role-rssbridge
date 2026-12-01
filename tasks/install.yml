@@ -127,6 +127,9 @@
     mode: "0644"
   register: rssbridge_systemd_service_result
 
+- name: Determine whether RSS-Bridge container is stale
+  ansible.builtin.include_tasks: "{{ role_path }}/tasks/util/determine_container_staleness.yml"
+
 - name: Determine whether RSS-Bridge needs a restart
   ansible.builtin.set_fact:
     rssbridge_restart_necessary: >-
@@ -139,4 +142,5 @@
         or rssbridge_network_creation_result_ansible_module.changed | default(false)
         or rssbridge_network_creation_result_command.changed | default(false)
         or rssbridge_systemd_service_result.changed | default(false)
+        or rssbridge_container_stale | bool
       }}
