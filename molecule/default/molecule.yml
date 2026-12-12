@@ -66,10 +66,10 @@ provisioner:
         rssbridge_environment_variables_additional_variables: |
           HTTP_PORT=8081
 
-        # Deliberately not the stock UTC, so that reading it back out of the
-        # running container says something about the role's env file rather
-        # than about the image.
-        rssbridge_environment_variables_tz: Europe/Sofia
+        # Deliberately not the role's default of UTC. RSS-Bridge timestamps its
+        # own log lines in local time, so this becomes an observable difference
+        # in the journal rather than a value that merely sits in a file.
+        rssbridge_environment_variables_tz: Asia/Tokyo
 
         # HTTP Basic authentication is off in the image's own
         # config.default.ini.php, and this role's config.ini.php template is

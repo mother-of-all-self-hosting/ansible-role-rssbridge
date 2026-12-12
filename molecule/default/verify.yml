@@ -34,6 +34,8 @@
     rssbridge_verify_control_port: 8099
     rssbridge_verify_control_url: "http://127.0.0.1:{{ rssbridge_verify_control_port }}"
 
+    rssbridge_verify_timezone: Asia/Tokyo
+
     rssbridge_verify_units:
       - rssbridge.service
 
@@ -257,7 +259,7 @@
 
         - name: Assert the env file the role wrote reached the container
           ansible.builtin.assert:
-            that: rssbridge_tz.stdout | trim == rssbridge_environment_variables_tz
+            that: rssbridge_tz.stdout | trim == rssbridge_verify_timezone
             fail_msg: >-
               The container's TZ is "{{ rssbridge_tz.stdout | trim }}", not
               "{{ rssbridge_environment_variables_tz }}", so the role's env file did
