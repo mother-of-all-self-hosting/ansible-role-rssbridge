@@ -61,6 +61,10 @@ The question this scenario answers is whether the image the role *built* is a wo
 
 This scenario clones and builds RSS-Bridge from source, so it only changes behavior when the version the role installs changes. CI therefore runs it on branches where `defaults/main.yml` changed a version, and on manual dispatch; run it locally with `molecule test --scenario-name default-selfbuild`.
 
+### `default-stale-container`
+
+Tests that RSS-Bridge is still considered to need a restart when its configuration changed, but the service was not restarted afterwards (e.g. because a previous run failed midway).
+
 ## Running
 
 By default it is configured to run the scenarios on Ubuntu 26.04.
