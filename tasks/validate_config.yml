@@ -15,6 +15,12 @@
 
 # NOTE: Make sure to re-add the task to check configurations if necessary
 
+- name: Fail if RSS-Bridge architecture is not supported
+  ansible.builtin.fail:
+    msg: >-
+      Your configuration specifies a CPU architecture (`{{ rssbridge_architecture }}`) which is not currently supported.
+  when: "rssbridge_architecture not in ['amd64', 'arm32', 'arm64']"
+
 - name: Run if Traefik is enabled
   when: rssbridge_container_labels_traefik_enabled | bool
   block:

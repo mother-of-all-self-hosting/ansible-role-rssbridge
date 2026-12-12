@@ -36,6 +36,8 @@ rssbridge_config_path: "{{ rssbridge_base_path }}/config"
 # renovate: datasource=docker depName=rssbridge/rss-bridge
 rssbridge_version: latest
 
+rssbridge_architecture: amd64
+
 # RSS-Brridge can only work with a root user
 rssbridge_uid: "0"
 rssbridge_gid: "33"
