@@ -12,6 +12,8 @@
   when: "lookup('ansible.builtin.varnames', ('^' + item.old + '$'), wantlist=True) | length > 0"
   with_items:
     - { "old": "rssbridge_container_image_force_pull", "new": "<removed> (the new community.docker.docker_image_pull module handles this natively)" }
+    - { "old": "rssbridge_http_header_xss_protection", "new": "<removed> (deprecated; use rssbridge_http_header_content_security_policy instead)" }
+    - { "old": "rssbridge_floc_optout_enabled", "new": "<removed> (FLoC opt-out setting is obsolete)" }
 
 # NOTE: Make sure to re-add the task to check configurations if necessary
 
